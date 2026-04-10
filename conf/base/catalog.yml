@@ -15,6 +15,11 @@ pacientes:
   type: pandas.CSVDataset
   filepath: data/01_raw/pacientes.csv
 
+##guardamos el reporte diagnostico en 02_intermediate
+diagnostic_report: 
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/diagnostic_report.csv
+
 ##02_intermediate DATOS LIMPIOS
 
 consultas_limpio: 

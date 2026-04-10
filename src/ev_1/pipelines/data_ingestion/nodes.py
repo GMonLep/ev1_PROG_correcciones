@@ -6,9 +6,10 @@ import pandas as pd
 import numpy as np
 from io import StringIO
 
+#funcion que recibe como argumentos los datasets definidos en el catalog.yml
 def explore_datasets(consultas, examenes, medicamentos, pacientes):
     
-    #exploracion inicial
+    #se 
     datasets = {
         "consultas": consultas,
         "examenes": examenes,
