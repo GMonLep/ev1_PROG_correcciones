@@ -8,26 +8,28 @@ import numpy as np
 
 def clean_consultas(consultas: pd.DataFrame) -> pd.DataFrame:
     df = consultas.copy()
-
-
     df = df.drop_duplicates()
 
-    #valores no conocidos 
-    for col in df.columns:
-        if df[col].dtype == "object":
-            df[col] = df[col].fillna("unknown")
-        else:
-            df[col] = df[col].fillna(df[col].median())
-
-    #tipo de dato mezclado
-    if "edad" in df.columns:
-        df["edad"] = pd.to_numeric(df["edad"], errors="coerce")
-
+    # str -> int para costo
+    df["costo"] = pd.to_numeric(df["costo"], errors="coerce")
+    
     #formato de fecha
-    if "fecha_consulta" in df.columns:
-        df["fecha_consulta"] = pd.to_datetime(
-            df["fecha_consulta"], errors="coerce"
-        )
+    df["fecha"] = pd.to_datetime(df["fecha"], errors="coerce")
+
+    #valores no conocidos 
+    
+    #separamos columnas numéricas con las de otros formatos
+    
+    numeric_cols = df.select_dtypes(include=np.number).columns
+    otros_cols = df.select_dtypes(include=["object", "string"]).columns
+    
+    # Para valores númericos los nulos se rellenaran con la mediana
+    for col in numeric_cols:
+        df[col] = df[col].fillna(df[col].median())
+
+    # Para datos no númericos o con un formato más complejo, simplemente "Sin información"
+    for col in otros_cols:
+        df[col] = df[col].fillna("Sin información")
 
     #strings normalizadoss
     for col in df.select_dtypes(include="object").columns:
@@ -36,8 +38,6 @@ def clean_consultas(consultas: pd.DataFrame) -> pd.DataFrame:
             .str.strip()
             .str.lower()
         )
-        
-    numeric_cols = df.select_dtypes(include=np.number).columns
 
     for col in numeric_cols:
 
@@ -50,5 +50,6 @@ def clean_consultas(consultas: pd.DataFrame) -> pd.DataFrame:
         upper = Q3 + 1.5 * IQR
 
         df = df[(df[col] >= lower) & (df[col] <= upper)]
-
+        
+    df
     return df
