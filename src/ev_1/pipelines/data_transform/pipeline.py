@@ -6,7 +6,7 @@ generated using Kedro 1.3.0
 from kedro.pipeline import Node, Pipeline  
 
 from .nodes import (
-    merge_datasets
+    merge_datasets, transform_dataset
 )
 
 
@@ -34,6 +34,12 @@ def create_pipeline(**kwargs) -> Pipeline:
 
                 name="merge_datasets_node"
             ),
+            Node(
+                func=transform_dataset,
+                inputs="dataset_integrado",
+                outputs="dataset_modelado",
+                name="transform_dataset_node"
+                ),
 
         ]
 

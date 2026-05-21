@@ -42,16 +42,10 @@ dataset_integrado:
   type: pandas.CSVDataset
   filepath: data/03_primary/dataset_integrado.csv
 
-##REPORTE VALIDACION
-validation_report:
-  type: pandas.CSVDataset
-  filepath: data/08_reporting/validation_report.csv
-
-
 ##dataset final
-dataset_modelo:
+dataset_modelado:
   type: pandas.CSVDataset
-  filepath: data/05_model_input/dataset_modelo.csv
+  filepath: data/05_model_input/dataset_modelado.csv
 
 ## modelos entrenados
 modelo_regresion:
@@ -72,6 +66,15 @@ metricas_modelos:
   filepath: data/07_model_output/metricas_modelos.csv
 
 ##reportes
+
+validation_report:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/validation_report.csv
+
+validation_model_report:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/validation_model_report.csv
+
 reporte_final:
   type: text.TextDataset
   filepath: data/08_reporting/reporte_final.txt

@@ -74,3 +74,93 @@ def validate_dataset(
     print("Duplicados:", duplicados)
 
     return reporte
+
+def validate_model_dataset(
+    dataset_modelado: pd.DataFrame
+) -> pd.DataFrame:
+    """
+    Validación final del dataset
+    listo para machine learning.
+
+    Verifica:
+    - dimensiones
+    - nulos
+    - duplicados
+    - tipos de datos
+    - columnas numéricas
+    """
+
+    df = dataset_modelado.copy()
+
+    # =================================
+    # INFORMACIÓN GENERAL
+    # =================================
+
+    total_filas = len(df)
+    total_columnas = len(df.columns)
+
+    print("Filas:", total_filas)
+    print("Columnas:", total_columnas)
+
+    # =================================
+    # DUPLICADOS
+    # =================================
+
+    duplicados = df.duplicated().sum()
+
+    print("Duplicados:", duplicados)
+
+    # =================================
+    # NULOS
+    # =================================
+
+    nulls = df.isna().sum()
+
+    print("\nValores nulos:")
+    print(nulls)
+
+    # =================================
+    # TIPOS DE DATOS
+    # =================================
+
+    dtypes = df.dtypes.astype(str)
+
+    print("\nTipos de datos:")
+    print(dtypes)
+
+    # =================================
+    # COLUMNAS NUMÉRICAS
+    # =================================
+
+    numeric_cols = df.select_dtypes(
+        include=["int64", "float64"]
+    ).columns
+
+    print("\nColumnas numéricas:")
+    print(list(numeric_cols))
+
+    # =================================
+    # REPORTE FINAL
+    # =================================
+
+    reporte = pd.DataFrame({
+
+        "columna": df.columns,
+
+        "tipo_dato": [
+            dtypes[col]
+            for col in df.columns
+        ],
+
+        "valores_nulos": [
+            nulls[col]
+            for col in df.columns
+        ]
+
+    })
+
+    reporte["total_filas"] = total_filas
+    reporte["total_columnas"] = total_columnas
+    reporte["duplicados"] = duplicados
+
+    return reporte
