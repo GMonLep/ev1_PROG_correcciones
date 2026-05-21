@@ -15,36 +15,63 @@ pacientes:
   type: pandas.CSVDataset
   filepath: data/01_raw/pacientes.csv
 
-##guardamos el reporte diagnostico en 02_intermediate
-diagnostic_report: 
+##REPORTE
+reporte_ingestion:
+  type: text.TextDataset
+  filepath: data/08_reporting/reporte_ingestion.txt
+
+##datasets limpios
+pacientes_clean:
   type: pandas.CSVDataset
-  filepath: data/02_intermediate/diagnostic_report.csv
+  filepath: data/02_intermediate/pacientes_clean.csv
 
-##02_intermediate DATOS LIMPIOS
-
-consultas_limpio: 
+consultas_clean:
   type: pandas.CSVDataset
-  filepath: data/02_intermediate/consultas_limpio.csv
+  filepath: data/02_intermediate/consultas_clean.csv
 
-examenes_limpio: 
+medicamentos_clean:
   type: pandas.CSVDataset
-  filepath: data/02_intermediate/examenes_limpio.csv
+  filepath: data/02_intermediate/medicamentos_clean.csv
 
-medicamentos_limpio: 
+examenes_clean:
   type: pandas.CSVDataset
-  filepath: data/02_intermediate/medicamentos_limpio.csv
+  filepath: data/02_intermediate/examenes_clean.csv
 
-pacientes_limpio: 
-  type: pandas.CSVDataset
-  filepath: data/02_intermediate/pacientes_limpio.csv
-
-##03_primary DATOS TRANSFORMADOS 
-
+##DATASET UNIDO
 dataset_integrado:
   type: pandas.CSVDataset
   filepath: data/03_primary/dataset_integrado.csv
 
-##08_reportinbg REPORTES
+##REPORTE VALIDACION
 validation_report:
   type: pandas.CSVDataset
   filepath: data/08_reporting/validation_report.csv
+
+
+##dataset final
+dataset_modelo:
+  type: pandas.CSVDataset
+  filepath: data/05_model_input/dataset_modelo.csv
+
+## modelos entrenados
+modelo_regresion:
+  type: pickle.PickleDataset
+  filepath: data/06_models/modelo_regresion.pkl
+
+modelo_random_forest:
+  type: pickle.PickleDataset
+  filepath: data/06_models/modelo_random_forest.pkl
+
+modelo_clasificacion:
+  type: pickle.PickleDataset
+  filepath: data/06_models/modelo_clasificacion.pkl
+
+##metricas
+metricas_modelos:
+  type: pandas.CSVDataset
+  filepath: data/07_model_output/metricas_modelos.csv
+
+##reportes
+reporte_final:
+  type: text.TextDataset
+  filepath: data/08_reporting/reporte_final.txt

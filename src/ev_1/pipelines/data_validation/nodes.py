@@ -4,42 +4,73 @@ generated using Kedro 1.3.0
 """
 import pandas as pd
 
+def validate_dataset(
+    dataset_integrado: pd.DataFrame
+) -> pd.DataFrame:
+    """
+    Valida integridad y calidad
+    del dataset integrado.
+    """
 
-def validate_dataset(dataset_integrado, consultas_limpio):
+    # ---------------------------------
+    # INFORMACIÓN GENERAL
+    # ---------------------------------
 
-    report = {}
+    total_filas = len(dataset_integrado)
+    total_columnas = len(dataset_integrado.columns)
 
-    #validación integridad de los datos
+    # ---------------------------------
+    # NULOS POR COLUMNA
+    # ---------------------------------
 
-    report["total_rows"] = dataset_integrado.shape[0]
-    report["total_columns"] = dataset_integrado.shape[1]
+    nulls = dataset_integrado.isna().sum()
 
-    report["missing_values"] = dataset_integrado.isnull().sum().sum()
+    # ---------------------------------
+    # TIPOS DE DATOS
+    # ---------------------------------
 
-    report["duplicate_rows"] = dataset_integrado.duplicated().sum()
+    dtypes = dataset_integrado.dtypes.astype(str)
 
-    #validación columnas
+    # ---------------------------------
+    # DUPLICADOS
+    # ---------------------------------
 
-    expected_columns = [
-        "paciente_id",
-        "consulta_id"
-    ]
+    duplicados = dataset_integrado.duplicated().sum()
 
-    report["missing_expected_columns"] = [
-        col for col in expected_columns if col not in dataset_integrado.columns
-    ]
+    # ---------------------------------
+    # CREAR REPORTE
+    # ---------------------------------
 
-    #antes y dsps
+    reporte = pd.DataFrame({
 
-    report["rows_before_cleaning"] = consultas_limpio.shape[0]
-    report["rows_after_transformation"] = dataset_integrado.shape[0]
+        "columna": dataset_integrado.columns,
 
-    report["row_difference"] = (
-        consultas_limpio.shape[0] - dataset_integrado.shape[0]
-    )
+        "tipo_dato": [
+            dtypes[col]
+            for col in dataset_integrado.columns
+        ],
 
-    #convertir a dataframe
+        "valores_nulos": [
+            nulls[col]
+            for col in dataset_integrado.columns
+        ]
 
-    validation_report = pd.DataFrame([report])
+    })
 
-    return validation_report
+    # ---------------------------------
+    # MÉTRICAS GENERALES
+    # ---------------------------------
+
+    reporte["total_filas_dataset"] = total_filas
+    reporte["total_columnas_dataset"] = total_columnas
+    reporte["duplicados_dataset"] = duplicados
+
+    # ---------------------------------
+    # PRINTS
+    # ---------------------------------
+
+    print("Filas:", total_filas)
+    print("Columnas:", total_columnas)
+    print("Duplicados:", duplicados)
+
+    return reporte

@@ -3,20 +3,38 @@ This is a boilerplate pipeline 'data_transform'
 generated using Kedro 1.3.0
 """
 
-from kedro.pipeline import Node, Pipeline  # noqa
-from .nodes import transform_datasets
+from kedro.pipeline import Node, Pipeline  
+
+from .nodes import (
+    merge_datasets
+)
+
 
 def create_pipeline(**kwargs) -> Pipeline:
-    return Pipeline([
-        Node(
-                func=transform_datasets,
+
+    return Pipeline(
+
+        [
+
+            # ---------------------------------
+            # INTEGRACIÓN DE DATASETS
+            # ---------------------------------
+
+            Node(
+                func=merge_datasets,
+
                 inputs=[
-                    "consultas_limpio",
-                    "examenes_limpio",
-                    "medicamentos_limpio",
-                    "pacientes_limpio",
+                    "pacientes_clean",
+                    "consultas_clean",
+                    "medicamentos_clean",
+                    "examenes_clean"
                 ],
+
                 outputs="dataset_integrado",
-                name="transform_integrated_dataset_node",
-            )
-    ])
+
+                name="merge_datasets_node"
+            ),
+
+        ]
+
+    )
